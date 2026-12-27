@@ -21,7 +21,13 @@ Astra Wallpaper 是一款非官方 Windows 桌面工具。你也可以关掉壁�
 
 请先安装兼容的 Windows 桌面版 Codex（`OpenAI.Codex` 应用包）。AW 需要 Windows PowerShell 和 .NET Framework 4.8，已内置 Node.js。
 
-> **仅在可信电脑上使用。** 启动器未签名。AW 会为 Codex 开启本机调试端口，其他本机程序可能通过它访问已登录的页面。**单独退出 AW 不会关闭端口。** 处理敏感任务前，请彻底退出 ChatGPT / Codex，再从官方入口启动。
+**Windows 首次启动提示**
+
+Astra Wallpaper 的启动器尚未签名。首次运行时，Microsoft Defender SmartScreen 可能会提示「Windows 已保护你的电脑」。
+
+请从[本项目的 GitHub Releases](https://github.com/Moetakokoro/Astra-Wallpaper/releases) 下载便携包，在下载目录打开 PowerShell，执行 `Get-FileHash .\AstraWallpaper-v1.3-Windows-x64.zip`，将结果与同一版本附件 `SHA256SUMS.txt` 中的值比对。点击「更多信息」，确认应用名称为 `AstraWallpaper.exe`。只有在校验一致且信任文件来源时，才考虑选择「仍要运行」。如果校验不一致，请勿运行。无需关闭系统安全防护。
+
+> **仅在可信电脑上使用。** AW 会为 Codex 开启本机调试端口，其他本机程序可能通过它访问已登录的页面。**单独退出 AW 不会关闭端口。** 处理敏感任务前，请彻底退出 ChatGPT / Codex，再从官方入口启动。
 
 1. 将压缩包**完整解压**到你可以写入的文件夹，保留程序和子文件夹在一起。
 2. 保存手头的工作。如果 ChatGPT / Codex 已经打开，请从应用菜单或系统托盘彻底退出。只关窗口可能仍会在后台运行。
