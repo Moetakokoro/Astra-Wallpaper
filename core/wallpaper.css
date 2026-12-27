@@ -1,0 +1,38 @@
+html body {
+  background-image: linear-gradient(var(--astra-tint), var(--astra-tint)), var(--astra-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Base image 35% x shell transmission 50% x panel transmission 85% = ~15%. */
+html body main:is(.main-surface, [data-app-shell-main-surface], [class*="MainContentSurface"]) {
+  background: color-mix(in srgb, var(--color-background-primary, #f1f2fb) var(--astra-cover), transparent) !important;
+}
+html body main:is(.main-surface, [data-app-shell-main-surface], [class*="MainContentSurface"])
+  :is([role="main"], .messaging-root.messaging-embedded:not([data-floating]), .thread-pane,
+      div.bg-token-main-surface-primary:has(.thread-pane, [role="main"])) {
+  background: transparent !important;
+}
+
+/* Codex 26.1218 draws a second panel behind main. */
+html body [data-app-shell-surface-backing]::before {
+  background: transparent !important;
+}
+
+/* Only the theme-colored fade above a chat, not the toolbar or other panes. */
+main[data-app-shell-main-surface] [data-app-shell-fade]:has(~ [data-app-shell-focus-area="main"] .thread-scroll-container) {
+  background-image: none !important;
+}
+
+/* Thread footer: clear only the decorative fade and solid backing.
+   Leave the composer card, its border, shadow and controls untouched. */
+html body main:is([data-app-shell-main-surface], .main-surface, [class*="MainContentSurface"]):has(.thread-scroll-container)
+  :is([class^="footer-"], [class*=" footer-"])::before,
+html body main:is([data-app-shell-main-surface], .main-surface, [class*="MainContentSurface"]):has(.thread-scroll-container)
+  :is([class^="footer-"], [class*=" footer-"])::after,
+html body main:is([data-app-shell-main-surface], .main-surface, [class*="MainContentSurface"]):has(.thread-scroll-container)
+  .absolute.pointer-events-none:is(.bottom-0, .-bottom-1, [class*="bottom-["]):is(.from-surface, .bg-surface):empty {
+  background: none !important;
+}

@@ -1,0 +1,28 @@
+# Local preferences, generated builds and development previews
+/config.json*
+/theme.txt*
+/AstraWallpaper.exe
+/previews/
+/*.zip
+
+# Keep personal imports out of a future public source repository.
+/Astra select wallpapers/
+/wallpapers/*
+!/wallpapers/Astra Select/
+/wallpapers/Astra Select/*
+!/wallpapers/Astra Select/Echoes of Starlight.png
+!/wallpapers/Astra Select/Afterglow.jpg
+!/wallpapers/Astra Select/Starfall.jpg
+!/wallpapers/Astra Select/Stillwater.jpg
+!/wallpapers/Astra Select/Sunbeam.jpg
+
+/runtime/node.exe
+/.vs/
+/.vscode/
+.env
+.env.*
+*.log
+*.pdb
+*.lnk
+Thumbs.db
+desktop.ini
